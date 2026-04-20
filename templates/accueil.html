@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block title %}Accueil{% endblock %}
+{% block content %}
+<div class="hero">
+  <h1>Collecte & Analyse des Donnees<br/><em>Agricoles — Cameroun</em></h1>
+  <p>Plateforme numerique de suivi des rendements, ressources et pratiques agricoles pour renforcer la securite alimentaire en Afrique Centrale.</p>
+  <div class="hero-stats">
+    <div><div class="hs-num">{{ total }}</div><div class="hs-lbl">Enquetes</div></div>
+    <div><div class="hs-num">{{ nb_regions }}</div><div class="hs-lbl">Regions</div></div>
+    <div><div class="hs-num">{{ nb_cultures }}</div><div class="hs-lbl">Cultures</div></div>
+    <div><div class="hs-num">{{ moy_rend }}</div><div class="hs-lbl">Rend. moy. kg/ha</div></div>
+  </div>
+</div>
+
+{% if total > 0 %}
+<div class="stitle">Tableau de Bord — Securite Alimentaire</div>
+<div class="kpis mb2">
+  <div class="kpi rouge"><div class="kpi-val">{{ critiques }}</div><div class="kpi-lbl">Critique (&lt; 800 kg/ha)</div></div>
+  <div class="kpi or"><div class="kpi-val">{{ attention }}</div><div class="kpi-lbl">Attention (800-1500)</div></div>
+  <div class="kpi"><div class="kpi-val">{{ satisf }}</div><div class="kpi-lbl">Satisfaisant (&gt; 1500)</div></div>
+</div>
+{% if critiques > 0 %}
+<div class="alert alert-e mb2">
+  Alerte : {{ critiques }} exploitation(s) sous le seuil critique de 800 kg/ha.
+  <a href="/donnees">Voir les donnees</a>
+</div>
+{% endif %}
+{% endif %}
+
+<div class="stitle">Fonctionnalites</div>
+<div class="grid">
+  <div class="card"><div class="card-icon">📋</div><h3>Collecte structuree</h3><p>Formulaire 4 sections avec validation stricte cote serveur.</p></div>
+  <div class="card"><div class="card-icon">🗄️</div><h3>Base SQLite fiable</h3><p>Contraintes SQL, transactions WAL, journal d'audit.</p></div>
+  <div class="card"><div class="card-icon">📊</div><h3>5 graphiques Matplotlib</h3><p>Regions, cultures, genre, rendement, superficie, alertes.</p></div>
+  <div class="card"><div class="card-icon">🔴</div><h3>Alertes alimentaires</h3><p>Indicateurs de risque bases sur seuils FAO.</p></div>
+  <div class="card"><div class="card-icon">🔌</div><h3>API JSON</h3><p>Endpoints /api/stats et /api/enquetes.</p></div>
+  <div class="card"><div class="card-icon">💾</div><h3>Export CSV</h3><p>Export UTF-8 compatible Excel, SPSS, R et Python.</p></div>
+</div>
+
+<div style="text-align:center;margin-top:2rem;">
+  <a class="btn btn-p" href="/collecte">Nouvelle enquete</a>
+  <a class="btn btn-or" href="/analyse" style="margin-left:1rem;">Voir l'analyse</a>
+</div>
+{% endblock %}

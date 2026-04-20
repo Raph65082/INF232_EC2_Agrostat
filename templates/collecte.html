@@ -1,0 +1,118 @@
+{% extends 'base.html' %}
+{% block title %}Collecte{% endblock %}
+{% block content %}
+<div class="stitle">Nouvelle Fiche d'Enquete Agricole</div>
+
+{% if message %}
+<div class="alert alert-{{ 's' if message[0]=='success' else 'e' }}">
+  {{ message[1] }}
+</div>
+{% endif %}
+
+<form method="POST" action="/collecte" id="main-form">
+  <div class="form-card">
+    <divers class="fc-title">Informations sur l'Exploitant</div>
+    <div class="fgrid">
+      <div class="fg"><label>Nom complet *</label>
+        <input type="text" name="nom" placeholder="Ex: Jean-Paul Ngounou" required/></div>
+      <div class="fg"><label>Age (ans)</label>
+        <input type="number" name="age" min="10" max="100" placeholder="Ex: 42"/></div>
+      <div class="fg"><label>Genre *</label>
+        <select name="genre" required>
+          <option value="">-- Selectionner --</option>
+          <option>Masculin</option><option>Feminin</option>
+        </select></div>
+      <div class="fg"><label>Niveau d'instruction</label>
+        <select name="instruction">
+          <option value="">-- Selectionner --</option>
+          {% for n in niveaux %}<option>{{ n }}</option>{% endfor %}
+        </select></div>
+    </div>
+  </div>
+
+  <div class="form-card">
+    <div class="fc-title">Localisation & Exploitation</div>
+    <div class="fgrid">
+      <div class="fg"><label>Region *</label>
+        <select name="region" required>
+          <option value="">-- Selectionner --</option>
+          {% for r in regions %}<option>{{ r }}</option>{% endfor %}
+        </select></div>
+      <div class="fg"><label>Localite</label>
+        <input type="text" name="localite" placeholder="Ex: Bafoussam..."/></div>
+      <div class="fg"><label>Superficie (ha) *</label>
+        <input type="number" name="superficie" min="0.1" max="10000" step="0.1" required/></div>
+      <div class="fg"><label>Type de terrain</label>
+        <select name="terrain">
+          <option value="">-- Selectionner --</option>
+          {% for t in terrains %}<option>{{ t }}</option>{% endfor %}
+        </select></div>
+    </div>
+  </div>
+
+  <div class="form-card">
+    <div class="fc-title">Production Agricole</div>
+    <div class="fgrid">
+      <div class="fg full">
+        <label>Cultures * (cliquer pour selectionner)</label>
+        <div class="chips">
+          {% for c in cultures %}
+          <label class="chip"><input type="checkbox" name="cultures" value="{{ c }}"/>{{ c }}</label>
+          {% endfor %}
+        </div>
+      </div>
+      <div class="fg"><label>Rendement (kg/ha) *</label>
+        <input type="number" name="rendement" min="0" max="200000" required/></div>
+      <div class="fg"><label>Saison</label>
+        <select name="saison">
+          <option value="">-- Selectionner --</option>
+          {% for s in saisons %}<option>{{ s }}</option>{% endfor %}
+        </select></div>
+      <div class="fg"><label>Destination</label>
+        <select name="destination">
+          <option value="">-- Selectionner --</option>
+          {% for d in destinations %}<option>{{ d }}</option>{% endfor %}
+        </select></div>
+      <div class="fg"><label>Revenu mensuel (FCFA)</label>
+        <input type="number" name="revenu" min="0"/></div>
+    </div>
+  </div>
+
+  <div class="form-card">
+    <div class="fc-title">Ressources & Pratiques</div>
+    <div class="fgrid">
+      <div class="fg"><label>Source d'eau</label>
+        <select name="eau">
+          <option value="">-- Selectionner --</option>
+          {% for e in eaux %}<option>{{ e }}</option>{% endfor %}
+        </select></div>
+      <div class="fg"><label>Engrais</label>
+        <select name="engrais">
+          <option value="">-- Selectionner --</option>
+          {% for e in engrais_list %}<option>{{ e }}</option>{% endfor %}
+        </select></div>
+      <div class="fg"><label>Outillage</label>
+        <select name="outil">
+          <option value="">-- Selectionner --</option>
+          {% for o in outils %}<option>{{ o }}</option>{% endfor %}
+        </select></div>
+      <div class="fg"><label>Travailleurs</label>
+        <input type="number" name="travailleurs" min="1" max="500"/></div>
+      <div class="fg full"><label>Observations</label>
+        <textarea name="observations" maxlength="500"></textarea></div>
+    </div>
+    <div class="flex-end">
+      <a href="/collecte" class="btn btn-o">Reinitialiser</a>
+      <button type="submit" class="btn btn-p">Enregistrer l'enquete</button>
+    </div>
+  </div>
+</form>
+{% endblock %}
+{% block scripts %}
+<script>
+document.querySelectorAll('.chip').forEach(label => {
+  const cb = label.querySelector('input[type=checkbox]');
+  cb.addEventListener('change', () => label.classList.toggle('sel', cb.checked));
+});
+</script>
+{% endblock %}

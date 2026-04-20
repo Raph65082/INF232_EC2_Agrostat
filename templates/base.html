@@ -1,0 +1,49 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>{% block title %}AgroStat{% endblock %} | INF232 EC2</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Mono:wght@400;500&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+:root{--gd:#1a3a2a;--gm:#2d6a4f;--gl:#52b788;--or:#d4a017;--orl:#f0c040;
+  --r:#c44b1e;--bl:#3b82f6;--cr:#faf7f0;--wh:#fff;--bord:#e5e0d5;--mu:#6b7280;--tx:#1a1a1a;}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Nunito',sans-serif;background:var(--cr);color:var(--tx);min-height:100vh;}
+header{background:var(--gd);color:#fff;height:62px;display:flex;align-items:center;
+  justify-content:space-between;padding:0 2rem;position:sticky;top:0;z-index:200;}
+.logo{font-family:'Playfair Display',serif;font-size:1.55rem;font-weight:900;
+  text-decoration:none;color:#fff;}
+.logo span{color:var(--or);}
+nav{display:flex;gap:4px;}
+nav a{color:rgba(255,255,255,.6);text-decoration:none;font-weight:700;font-size:.82rem;
+  padding:8px 15px;border-radius:7px;transition:all .2s;}
+nav a:hover{background:rgba(255,255,255,.1);color:#fff;}
+nav a.actif{background:var(--or);color:var(--gd);}
+main{max-width:1100px;margin:0 auto;padding:2rem;}
+footer{text-align:center;padding:1.4rem;font-size:.76rem;color:var(--mu);
+  border-top:1px solid var(--bord);margin-top:2.5rem;}
+footer strong{color:var(--gm);}
+</style>
+{% block head %}{% endblock %}
+</head>
+<body>
+<header>
+  <a class="logo" href="/">Agro<span>Stat</span></a>
+  <nav>
+    <a href="/" class="{% if request.endpoint=='accueil' %}actif{% endif %}">Accueil</a>
+    <a href="/collecte" class="{% if request.endpoint=='collecte' %}actif{% endif %}">Collecte</a>
+    <a href="/donnees" class="{% if request.endpoint=='donnees' %}actif{% endif %}">Donnees</a>
+    <a href="/analyse" class="{% if request.endpoint=='analyse' %}actif{% endif %}">Analyse</a>
+  </nav>
+</header>
+<main>{% block content %}{% endblock %}</main>
+<footer>
+  <strong>AgroStat v2.0</strong> | INF232 EC2 |
+  Python + Flask + SQLite + Pandas + Matplotlib |
+  <strong>Raphael Boris Mbamba</strong> (Raph65082) | 2025-2026
+</footer>
+{% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+{% block title %}Donnees{% endblock %}
+{% block content %}
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.25rem;flex-wrap:wrap;gap:1rem;">
+  <div class="stitle" style="margin:0;">Base de Donnees — {{ total }} enquete(s)</div>
+  <div style="display:flex;gap:.65rem;">
+    <a href="/donnees/export-csv" class="btn btn-or btn-sm">Export CSV</a>
+    {% if total > 0 %}
+    <form method="POST" action="/donnees/tout-supprimer"
+          onsubmit="return confirm('Supprimer TOUTES les enquetes ?')">
+      <button class="btn btn-d btn-sm">Tout supprimer</button>
+    </form>
+    {% endif %}
+  </div>
+</div>
+
+<form method="GET" action="/donnees" class="search-bar">
+  <input type="text" name="q" value="{{ q }}" placeholder="Rechercher..."/>
+  <select name="region">
+    <option value="">Toutes les regions</option>
+    {% for r in regions %}<option {{ 'selected' if region_f==r }}>{{ r }}</option>{% endfor %}
+  </select>
+  <button type="submit" class="btn btn-p btn-sm">Filtrer</button>
+  {% if q or region_f %}<a href="/donnees" class="btn btn-o btn-sm">Effacer</a>{% endif %}
+</form>
+
+{% if data %}
+<div class="tw">
+  <table>
+    <thead><tr>
+      <th>#</th><th>Date</th><th>Nom</th><th>Genre</th><th>Region</th>
+      <th>Superficie</th><th>Cultures</th><th>Rendement</th><th>Statut</th><th>Action</th>
+    </tr></thead>
+    <tbody>
+      {% for r in data %}
+      <tr>
+        <td>{{ r.id }}</td>
+        <td>{{ r.date_saisie }}</td>
+        <td><strong>{{ r.nom }}</strong></td>
+        <td><span class="tag {{ 'tb' if r.genre=='Masculin' else 'to' }}">{{ r.genre }}</span></td>
+        <td>{{ r.region }}</td>
+        <td>{{ r.superficie }}</td>
+        <td>{% for c in r.cultures_list[:2] %}<span class="tag tg">{{ c }}</span>{% endfor %}</td>
+        <td>{{ "{:,.0f}".format(r.rendement) }}</td>
+        <td>
+          {% if r.rendement < 800 %}<span class="tag tr">Critique</span>
+          {% elif r.rendement < 1500 %}<span class="tag to">Attention</span>
+          {% else %}<span class="tag tg">OK</span>{% endif %}
+        </td>
+        <td>
+          <form method="POST" action="/donnees/supprimer/{{ r.id }}"
+                onsubmit="return confirm('Supprimer ?')" style="display:inline;">
+            <button class="btn btn-d btn-sm">Suppr.</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% if nb_pages > 1 %}
+<div class="pagination">
+  {% if page > 1 %}<a href="?page={{ page-1 }}">&laquo;</a>{% endif %}
+  {% for p in range(1, nb_pages+1) %}
+    {% if p == page %}<span>{{ p }}</span>
+    {% else %}<a href="?page={{ p }}">{{ p }}</a>{% endif %}
+  {% endfor %}
+  {% if page < nb_pages %}<a href="?page={{ page+1 }}">&raquo;</a>{% endif %}
+</div>
+{% endif %}
+{% else %}
+<div class="vide">
+  <div class="vi">📭</div>
+  <h3>Aucune donnee collectee</h3>
+  <p>Allez dans <a href="/collecte">Collecte</a> pour saisir la premiere enquete.</p>
+</div>
+{% endif %}
+{% endblock %}

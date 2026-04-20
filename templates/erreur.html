@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}Erreur {{ code }}{% endblock %}
+{% block content %}
+<div class="vide" style="padding:5rem 2rem;">
+  <div class="vi" style="font-size:4rem;opacity:1;">
+    {% if code==404 %}🔍{% else %}⚠️{% endif %}
+  </div>
+  <h3 style="font-size:2rem;margin-bottom:.75rem;">Erreur {{ code }}</h3>
+  <p style="font-size:1rem;max-width:400px;margin:0 auto 2rem;">{{ msg }}</p>
+  <a href="/" class="btn btn-p">Retour a l'accueil</a>
+</div>
+{% endblock %}

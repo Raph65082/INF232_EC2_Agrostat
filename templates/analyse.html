@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+{% block title %}Analyse{% endblock %}
+{% block content %}
+<div class="stitle">Analyse Descriptive des Donnees</div>
+
+{% if vide %}
+<div class="vide">
+  <div class="vi">📈</div>
+  <h3>Aucune donnee a analyser</h3>
+  <p>Collectez au moins une enquete dans <a href="/collecte">Collecte</a>.</p>
+</div>
+{% else %}
+
+<div class="kpis mb2">
+  <div class="kpi"><div class="kpi-val">{{ kpis.total }}</div><div class="kpi-lbl">Total enquetes</div></div>
+  <div class="kpi or"><div class="kpi-val">{{ "{:,.0f}".format(kpis.rendement_moy) }}</div><div class="kpi-lbl">Rendement moy. kg/ha</div></div>
+  <div class="kpi rouge"><div class="kpi-val">{{ kpis.superficie_moy }}</div><div class="kpi-lbl">Superficie moy. ha</div></div>
+  <div class="kpi bleu"><div class="kpi-val">{{ kpis.nb_regions }}</div><div class="kpi-lbl">Regions couvertes</div></div>
+</div>
+
+<div class="form-card" style="margin-bottom:2rem;">
+  <div class="fc-title">Indicateurs de Securite Alimentaire</div>
+  <div class="kpis" style="grid-template-columns:repeat(3,1fr);">
+    <div class="kpi rouge"><div class="kpi-val">{{ kpis.critiques }}</div><div class="kpi-lbl">Critique &lt; 800 kg/ha</div></div>
+    <div class="kpi or"><div class="kpi-val">{{ kpis.attention }}</div><div class="kpi-lbl">Attention 800-1500</div></div>
+    <div class="kpi"><div class="kpi-val">{{ kpis.satisf }}</div><div class="kpi-lbl">Satisfaisant &gt; 1500</div></div>
+  </div>
+</div>
+
+<div class="graphs-grid">
+  {% for g in graphs %}{% if g %}
+  <div class="graph-card">
+    <img src="data:image/png;base64,{{ g }}" alt="Graphique {{ loop.index }}"/>
+  </div>
+  {% endif %}{% endfor %}
+</div>
+
+<div class="form-card">
+  <div class="fc-title">Statistiques Numeriques</div>
+  <div style="overflow-x:auto;">
+    <table class="stats-table">
+      <thead><tr>
+        <th>Variable</th><th>N</th><th>Min</th><th>Max</th>
+        <th>Moyenne</th><th>Mediane</th><th>Ecart-type</th><th>Q1</th><th>Q3</th>
+      </tr></thead>
+      <tbody>
+        {% for name, s in [
+          ('Superficie (ha)', stats.superficie),
+          ('Rendement (kg/ha)', stats.rendement),
+          ('Age (ans)', stats.age),
+          ('Travailleurs', stats.travailleurs),
+          ('Revenu (FCFA)', stats.revenu)
+        ] %}
+        {% if s %}<tr>
+          <td>{{ name }}</td>
+          <td class="num">{{ s.n }}</td>
+          <td class="num">{{ "{:,.2f}".format(s.min) }}</td>
+          <td class="num">{{ "{:,.2f}".format(s.max) }}</td>
+          <td class="moy">{{ "{:,.2f}".format(s.moyenne) }}</td>
+          <td class="num">{{ "{:,.2f}".format(s.mediane) }}</td>
+          <td class="num">{{ "{:,.2f}".format(s.ecart_type) }}</td>
+          <td class="num">{{ "{:,.2f}".format(s.q1) }}</td>
+          <td class="num">{{ "{:,.2f}".format(s.q3) }}</td>
+        </tr>{% endif %}
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endif %}
+{% endblock %}
